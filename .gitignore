@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Case study data and generated files
+data/
+models/
+outputs/
+*.db
+*.sqlite
+*.sqlite3
