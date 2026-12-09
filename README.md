@@ -153,10 +153,9 @@ With the Hybrid API running:
 
     python -m src.benchmark_api
 
-The [synthetic benchmark](benchmarks/text_robustness.csv)
-contains 50 manually constructed and annotated inquiries,
-covering multilingual inputs, typos, paraphrases,
-novel requirements, and mixed intent.
+The [synthetic benchmark](benchmarks/text_robustness.csv) contains 50 manually constructed and annotated inquiries inspired by the customer need categories identified during historical data exploration. It evaluates sensitivity to typos, multilingual inputs, paraphrases, novel requirements, and mixed intent.
+
+The benchmark does not contain original customer records and is intended as a targeted robustness stress test rather than an independent estimate of production performance.
 
 ## Documentation
 
