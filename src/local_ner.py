@@ -20,7 +20,7 @@ class LocalNER:
         entities = self.model.predict_entities(
             text,
             ["person", "organization"],
-            threshold=0.4,
+            threshold=0.9,
         )
 
         return [

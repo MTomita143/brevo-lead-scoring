@@ -99,7 +99,7 @@ class LLMClassifier:
         self.model = (
             AutoModelForCausalLM.from_pretrained(
                 model_name,
-                torch_dtype=dtype,
+                dtype=dtype,
             )
             .to(self.device)
             .eval()

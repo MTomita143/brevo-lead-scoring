@@ -174,8 +174,14 @@ def generate_rationale(
     )
 
 
-def score_lead(lead: Lead) -> ScoreResult:
-    features = preprocess(lead)
+def score_lead(lead: Lead, text_classifier=None) -> ScoreResult:
+    if text_classifier is None:
+        features = preprocess(lead)
+    else:
+        features = preprocess(
+            lead,
+            text_classifier=text_classifier,
+        )
     points = calculate_points(features)
 
     score = sum(points.values())

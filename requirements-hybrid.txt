@@ -1,0 +1,9 @@
+-r requirements.txt
+
+torch==2.15.0
+transformers==5.22.2
+accelerate==1.16.0
+gliner==0.2.30
+protobuf==7.36.2
+sentencepiece==0.2.3
+tiktoken==0.14.0

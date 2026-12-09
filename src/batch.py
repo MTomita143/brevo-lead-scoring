@@ -4,7 +4,10 @@ from pathlib import Path
 import pandas as pd
 
 from src.schemas import Lead
-from src.service import process_lead
+from src.service import (
+    process_lead,
+    initialize_classifier,
+)
 from src.database import init_db
 
 
@@ -44,6 +47,7 @@ def run_batch(
 ) -> pd.DataFrame:
 
     init_db()
+    initialize_classifier()
 
     df = read_leads(input_path)
     results = []
