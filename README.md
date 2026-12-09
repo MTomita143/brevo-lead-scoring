@@ -7,21 +7,19 @@ Designed to operate in shadow mode without changing existing lead qualification 
 ## 📊 Key Results
 <img src="docs/assets/key_results.svg" alt="Key Results" width="100%">
 
-\<sub>Retrospective evaluation on 300 leads. Selected threshold: 58, retaining 98.28% of historical won leads. API latency measured on 50 sequential synthetic requests.\</sub>
+<sub>Retrospective evaluation on 300 leads. Selected threshold: 58, retaining 98.28% of historical won leads. API latency measured on 50 sequential synthetic requests.</sub>
 
 ## 🎯 Scoring Model
 
-The fit score measures how closely a lead resembles historical buying customers.
-
-Five interpretable scoring components were selected through exploratory data analysis and model comparison.
+The fit score measures how closely a lead resembles historical buying customers. Five interpretable scoring components were selected through exploratory data analysis and model comparison.
 
 ```math
 \begin{aligned}
 S_{\mathrm{raw}} = {}&
-35f_{\mathrm{customer\ needs}} \\
-&+ 25f_{\mathrm{job\ title}} \\
-&+ 15f_{\mathrm{email\ domain\ type}} \\
-&+ 15f_{\mathrm{company\ size}} \\
+35f_{\mathrm{customer\ needs}} 
+&+ 25f_{\mathrm{job\ title}} 
+&+ 15f_{\mathrm{email\ domain\ type}} 
+&+ 15f_{\mathrm{company\ size}} 
 &+ 10f_{\mathrm{contacts\ in\ account}}
 \end{aligned}
 ```
@@ -34,16 +32,13 @@ S_{\mathrm{raw}} = {}&
 | Company size        | Number of employees                                    |
 | Contacts in account | Existing contact count in the Brevo account            |
 
-Each scoring function maps its input to a value between 0 and 1 using deterministic, data-informed rules.
-
-The final score is bounded between 1 and 100, with a cap of 10 for non-PRO inquiries.
+Each scoring function maps its input to a value between 0 and 1 using deterministic, data-informed rules. The final score is bounded between 1 and 100, with a cap of 10 for non-PRO inquiries.
 
 ## 💡 Design Principles
 
 ### 🔍 Explainable
 
-Each scoring component reflects interpretable customer characteristics and historically observed patterns. The contribution of each feature is deterministic and auditable.
-
+Each scoring component reflects interpretable customer characteristics and historically observed patterns. The contribution of each feature is deterministic and auditable. 
 The API returns a human-readable rationale generated directly from the scoring components.
 
 **Example API response:**
@@ -59,18 +54,28 @@ The API returns a human-readable rationale generated directly from the scoring c
 ### 🛡️ Robust
 
 A rule-first classifier with a local LLM fallback handles multilingual, misspelled, and unfamiliar customer inquiries.
-
 If semantic inference fails, the system retains the Unknown category and continues scoring.
 
 ### 🔒 Privacy-aware
 
-Only free-text inquiries are passed to the LLM after best-effort PII redaction using regex, known entity matching, and multilingual NER.
-
-Both NER and LLM inference run locally, without sending customer data to external inference services.
+Only free-text inquiries are passed to the LLM after best-effort PII redaction using regex, known entity matching, and multilingual NER. Both NER and LLM inference run locally, without sending customer data to external inference services.
 
 ## 📈 Evaluation
 
-\<table>   \<tr>     \<td width="50%" align="center">       \<img src="docs/assets/evaluation/score_distribution.png" alt="Historical score distribution" width="100%">       \<sub>Score distribution by historical outcome\</sub>     \</td>     \<td width="50%" align="center">       \<img src="docs/assets/evaluation/prioritization_matrix.png" alt="Lead prioritization matrix" width="100%">       \<sub>Lead prioritization at threshold 58\</sub>     \</td>   \</tr> \</table>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/evaluation/score_distribution.png" alt="Historical score distribution" width="100%">
+      <br>
+      <sub>Score distribution by historical outcome</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/evaluation/prioritization_matrix.png" alt="Lead prioritization matrix" width="100%">
+      <br>
+      <sub>Lead prioritization at threshold 58</sub>
+    </td>
+  </tr>
+</table>
 
 See the detailed evaluation reports for methodology, model selection, threshold analysis, and limitations.
 
