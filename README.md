@@ -9,6 +9,16 @@ Designed to operate in shadow mode without changing existing lead qualification 
 
 <sub>Retrospective evaluation on 300 leads. Selected threshold: 58, retaining 98.28% of historical won leads. API latency measured on 50 sequential synthetic requests.</sub>
 
+## 🏗️ System Architecture
+
+The lead scoring system shares one scoring engine across API serving, batch scoring, and CRM synchronization.
+
+It combines deterministic scoring for structured business signals with local LLM-based classification for ambiguous free-text inquiries, while applying best-effort PII redaction before local inference.
+
+<img src="docs/assets/architecture.svg" alt="Lead scoring system architecture" width="100%">
+
+<sub>Shared architecture for batch scoring, API inference, local persistence, and Brevo CRM synchronization.</sub>
+
 ## 🎯 Scoring Model
 
 The fit score measures how closely a lead resembles historical buying customers. Five interpretable scoring components were selected through exploratory data analysis and model comparison.

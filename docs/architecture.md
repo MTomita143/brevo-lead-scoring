@@ -2,51 +2,9 @@
 
 ## 1. Overview
 
-The system operates in shadow mode: every lead receives a fit score, while existing qualification and routing remain unchanged.
+The system operates in shadow mode: every lead receives a fit score, while existing qualification and routing remain unchanged. API and batch processing share the same scoring service.
 
-API and batch processing share the same scoring service.
-
-```mermaid
-flowchart TD
-    A["Lead form / POST /score"] --> C
-    B["Historical CSV / Batch"] --> C
-
-    C["Shared scoring service<br/>Validation and preprocessing"]
-
-    C --> D["Structured features"]
-    C --> E["Need free text"]
-
-    D --> F["Deterministic points"]
-
-    E --> G["Regex classifier"]
-    G --> H{"Unknown and non-empty?"}
-
-    H -->|No| L["Need category"]
-    H -->|Yes| I["Local PII redaction<br/>Regex + known entities + NER"]
-
-    I --> J["Local Qwen2.5-3B"]
-    I -->|Failure| K["Unknown fallback"]
-    J -->|Success| L
-    J -->|Failure| K
-    K --> L
-
-    F --> M["Weighted scoring<br/>Non-PRO cap"]
-    L --> M
-
-    M --> N["Score + Rationale + Version"]
-    N --> O[("SQLite score store")]
-
-    O --> P["API response / Batch output"]
-    O --> Q["CRM synchronization"]
-
-    Q --> R{"Associated CRM deal?"}
-    R -->|No| S["Retain score locally"]
-    R -->|Yes| T["Update Brevo deal attributes"]
-
-    style M fill:#315B83,color:#fff
-    style O fill:#315B83,color:#fff
-    style T fill:#559C83,color:#fff
-```
+<img src="assets/architecture.svg" alt="Lead Scoring System Architecture" width="100%">
 
 ## 2. Scoring Service
 
