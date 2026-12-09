@@ -168,3 +168,8 @@ python -m pytest -q
 ## 🔎 Limitations
 
 Historical and synthetic benchmark results are exploratory. Redaction is best-effort rather than guaranteed anonymization. Production deployment requires further validation, concurrency testing, data governance, and model license verification.
+
+## 🤖 AI-Assisted Development
+
+ChatGPT was used throughout development to assist with implementation, debugging, experimental design, and documentation.
+I brought the original design and directions, reviewed the generated code, executed and validated the experiments, and made the final architectural and scoring decisions.
