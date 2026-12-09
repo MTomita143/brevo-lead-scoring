@@ -72,7 +72,7 @@ Both NER and LLM inference run locally, without sending customer data to externa
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/assets/evaluation/roc_curve.png" alt="Historical ROC curve">
+      <img src="docs/assets/evaluation/score_distribution.png" alt="Historical Score Distribution">
     </td>
     <td width="50%">
       <img src="docs/assets/robustness/historical_vs_robustness.png" alt="Historical performance vs. text robustness">
@@ -146,6 +146,17 @@ Scores are persisted in SQLite and synchronized only to leads with associated CR
 ```bash
 python -m pytest -q
 ```
+
+**6. Evaluate robustness and API latency**
+
+With the Hybrid API running:
+
+    python -m src.benchmark_api
+
+The [synthetic benchmark](benchmarks/text_robustness.csv)
+contains 50 manually constructed and annotated inquiries,
+covering multilingual inputs, typos, paraphrases,
+novel requirements, and mixed intent.
 
 ## Documentation
 
