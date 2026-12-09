@@ -4,12 +4,19 @@ from fastapi import FastAPI, HTTPException
 
 from src.schemas import Lead, ScoreResult
 from src.database import init_db, get_latest_score
-from src.service import process_lead
+from src.service import (
+    process_lead,
+    initialize_classifier,
+)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     init_db()
+
+    initialize_classifier()
+
     yield
 
 
