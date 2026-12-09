@@ -1,51 +1,52 @@
-# Explainable AI Lead Scoring for Brevo
+# 🚀 Explainable AI Lead Scoring for Brevo
 
 A privacy-aware lead scoring system for PRO sales prioritization, combining interpretable scoring rules with local AI inference.
 
 Designed to operate in shadow mode without changing existing lead qualification or routing.
 
-## Key Results
+## 📊 Key Results
+<img src="docs/assets/key_results.svg" alt="Key Results" width="100%">
 
-<table width="100%">
-  <tr>
-    <td width="50%">
-      <sub>Historical ROC-AUC</sub>
-      <h2>0.903</h2>
-    </td>
-    <td width="50%">
-      <sub>Disqualified lead rejection</sub>
-      <h2>66.46%</h2>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <sub>Won lead recall</sub>
-      <h2>98.28%</h2>
-    </td>
-    <td>
-      <sub>Historical MRR coverage</sub>
-      <h2>99.22%</h2>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <sub>Robustness score error reduction</sub>
-      <h2>75.9%</h2>
-    </td>
-    <td>
-      <sub>P95 API latency</sub>
-      <h2>234 ms</h2>
-    </td>
-  </tr>
-</table>
+\<sub>Retrospective evaluation on 300 leads. Selected threshold: 58, retaining 98.28% of historical won leads. API latency measured on 50 sequential synthetic requests.\</sub>
 
-<sub>Retrospective evaluation on 300 leads (ROC-AUC: Won vs. Disqualified; operating threshold: 58). Robustness and sequential API latency evaluated on 50 synthetic inquiries.</sub>
+## 🎯 Scoring Model
 
-## Design Principles
+The fit score measures how closely a lead resembles historical buying customers.
 
-### Explainable
+Five interpretable scoring components were selected through exploratory data analysis and model comparison.
 
-Data-driven feature selection and interpretable customer need categories form the basis of a deterministic scoring model. Every score is accompanied by a human-readable rationale.
+```math
+\begin{aligned}
+S_{\mathrm{raw}} = {}&
+35f_{\mathrm{customer\ needs}} \\
+&+ 25f_{\mathrm{job\ title}} \\
+&+ 15f_{\mathrm{email\ domain\ type}} \\
+&+ 15f_{\mathrm{company\ size}} \\
+&+ 10f_{\mathrm{contacts\ in\ account}}
+\end{aligned}
+```
+
+| Component           | What it evaluates                                      |
+| ------------------- | ------------------------------------------------------ |
+| Customer needs      | Business requirements expressed in the inquiry         |
+| Job title           | Professional role of the person submitting the inquiry |
+| Email domain type   | Corporate vs. free email domain                        |
+| Company size        | Number of employees                                    |
+| Contacts in account | Existing contact count in the Brevo account            |
+
+Each scoring function maps its input to a value between 0 and 1 using deterministic, data-informed rules.
+
+The final score is bounded between 1 and 100, with a cap of 10 for non-PRO inquiries.
+
+## 💡 Design Principles
+
+### 🔍 Explainable
+
+Each scoring component reflects interpretable customer characteristics and historically observed patterns. The contribution of each feature is deterministic and auditable.
+
+The API returns a human-readable rationale generated directly from the scoring components.
+
+**Example API response:**
 
 ```json
 {
@@ -55,38 +56,29 @@ Data-driven feature selection and interpretable customer need categories form th
 }
 ```
 
-### Robust
+### 🛡️ Robust
 
-A rule-first classifier with a local LLM fallback improves robustness to multilingual, misspelled, and previously unseen customer inquiries while preserving historical scoring performance.
+A rule-first classifier with a local LLM fallback handles multilingual, misspelled, and unfamiliar customer inquiries.
 
 If semantic inference fails, the system retains the Unknown category and continues scoring.
 
-### Privacy-aware
+### 🔒 Privacy-aware
 
 Only free-text inquiries are passed to the LLM after best-effort PII redaction using regex, known entity matching, and multilingual NER.
 
 Both NER and LLM inference run locally, without sending customer data to external inference services.
 
-## Evaluation
+## 📈 Evaluation
 
-<table>
-  <tr>
-    <td width="50%">
-      <img src="docs/assets/evaluation/score_distribution.png" alt="Historical Score Distribution">
-    </td>
-    <td width="50%">
-      <img src="docs/assets/robustness/historical_vs_robustness.png" alt="Historical performance vs. text robustness">
-    </td>
-  </tr>
-</table>
+\<table>   \<tr>     \<td width="50%" align="center">       \<img src="docs/assets/evaluation/score_distribution.png" alt="Historical score distribution" width="100%">       \<sub>Score distribution by historical outcome\</sub>     \</td>     \<td width="50%" align="center">       \<img src="docs/assets/evaluation/prioritization_matrix.png" alt="Lead prioritization matrix" width="100%">       \<sub>Lead prioritization at threshold 58\</sub>     \</td>   \</tr> \</table>
 
-See the detailed evaluation reports below for methodology, model selection, threshold analysis, and limitations.
+See the detailed evaluation reports for methodology, model selection, threshold analysis, and limitations.
 
-## Demo
+## 🎬 Demo
 
-<!-- Add demo video link here. -->
+\<!-- Add demo video link here. -->
 
-## Quick Start
+## ⚡ Quick Start
 
 **1. Install dependencies**
 
@@ -111,7 +103,7 @@ SCORING_MODE=hybrid \
 python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
 ```
 
-Interactive API documentation: http://127.0.0.1:8000/docs
+Interactive API documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 Use `SCORING_MODE=rules` for lightweight execution.
 
@@ -147,25 +139,15 @@ Scores are persisted in SQLite and synchronized only to leads with associated CR
 python -m pytest -q
 ```
 
-**6. Evaluate robustness and API latency**
+## 📚 Documentation
 
-With the Hybrid API running:
-
-    python -m src.benchmark_api
-
-The [synthetic benchmark](benchmarks/text_robustness.csv) contains 50 manually constructed and annotated inquiries inspired by the customer need categories identified during historical data exploration. It evaluates sensitivity to typos, multilingual inputs, paraphrases, novel requirements, and mixed intent.
-
-The benchmark does not contain original customer records and is intended as a targeted robustness stress test rather than an independent estimate of production performance.
-
-## Documentation
-
-| Document | Contents |
-|---|---|
-| [Architecture](docs/architecture.md) | System design, data flow, CRM integration |
-| [Data Exploration](docs/data_exploration.md) | Feature selection and historical patterns |
+| Document                                     | Contents                                            |
+| -------------------------------------------- | --------------------------------------------------- |
+| [Architecture](docs/architecture.md)         | System design, data flow and CRM integration        |
+| [Data Exploration](docs/data_exploration.md) | Feature selection and historical patterns           |
 | [Model Comparison](docs/model_comparison.md) | Model selection, backtesting and threshold analysis |
-| [LLM vs. Rules](docs/llm_vs_rules.md) | Robustness, privacy–utility trade-off and latency |
+| [LLM vs. Rules](docs/llm_vs_rules.md)        | Robustness, privacy–utility trade-off and latency   |
 
-## Limitations
+## 🔎 Limitations
 
 Historical and synthetic benchmark results are exploratory. Redaction is best-effort rather than guaranteed anonymization. Production deployment requires further validation, concurrency testing, data governance, and model license verification.

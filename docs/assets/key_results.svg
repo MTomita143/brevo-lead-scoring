@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="176" viewBox="0 0 1000 176" role="img" aria-labelledby="title desc">
+<title id="title">Lead scoring key results</title><desc id="desc">Historical ROC-AUC 0.903, 66.46 percent of disqualified leads below threshold at at least 95 percent won recall, 99.22 percent historical won MRR retained, and P95 API response time 234 milliseconds.</desc>
+<rect x="1" y="1" width="998" height="174" rx="17" fill="#E8F7EE" stroke="#B8DDC6"/>
+<g stroke="#B8DDC6"><path d="M250 28V148 M500 28V148 M750 28V148"/></g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#32634C" font-size="15"><text x="125" y="40">Historical ROC-AUC</text><text x="375" y="40">Disqualified leads</text><text x="625" y="40">Won MRR retained</text><text x="875" y="40">API latency</text></g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#105C3D" font-size="39" font-weight="700"><text x="125" y="96">0.903</text><text x="375" y="96">66.46%</text><text x="625" y="96">99.22%</text><text x="875" y="96">234 ms</text></g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#32634C" font-size="13"><text x="125" y="131">Won vs. Disqualified</text><text x="375" y="124">Below threshold at</text><text x="375" y="142">≥95% won recall</text><text x="625" y="131">Historical revenue coverage</text><text x="875" y="131">P95 response time</text></g>
+</svg>
