@@ -91,7 +91,9 @@ See the detailed evaluation reports for methodology, model selection, threshold 
 
 ## 🎬 Demo
 
-\<!-- Add demo video link here. -->
+[![Watch Demo](https://img.shields.io/badge/▶_Watch_Demo-2%3A40-008F65?style=for-the-badge)](https://drive.google.com/file/d/1Jqtv8Sw8QWT1pUqYOSLxpjeKVt3Du5Zx/view?usp=sharing)
+
+Live scoring, explainable API responses, and Brevo CRM synchronization.
 
 ## ⚡ Quick Start
 
