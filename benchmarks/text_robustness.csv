@@ -1,0 +1,51 @@
+case_id,perturbation,expected_category,text
+T01,typo,Migration / Switching,We want to swtich from our curent email platfrom.
+T02,typo,Migration / Switching,Our email provder is too expensve and we need a replacment.
+T03,typo,Advanced business needs,Need automted abandoned crt reminders and customer segmntation.
+T04,typo,Advanced business needs,Looking to intergrate our CRM with SMS and email campagns.
+T05,typo,Early-stage adoption,We have never sent a newsleter and need help geting started.
+T06,typo,Early-stage adoption,Need help with our frst email campagn.
+T07,typo,General exploration,Could you send us your pricng and availble plans?
+T08,typo,General exploration,I would like a qoute for your servcies.
+T09,typo,Non-PRO inquiry,My acount was suspnded and I cannot log in.
+T10,typo,Non-PRO inquiry,Looking for an intership or job oportunity in sales.
+L01,french,Migration / Switching,Nous souhaitons remplacer notre solution actuelle d'envoi d'emails.
+L02,japanese,Migration / Switching,現在のメール配信サービスが値上げしたため別のサービスへの移行を検討しています。
+L03,french,Advanced business needs,Nous voulons automatiser les relances de paniers abandonnés et segmenter nos clients.
+L04,japanese,Advanced business needs,顧客データをCRMと連携させてメールやSMSの配信を自動化したいです。
+L05,french,Early-stage adoption,Nous débutons dans le marketing par email et souhaitons lancer notre première campagne.
+L06,japanese,Early-stage adoption,メールマーケティングは初めてなので配信の始め方を教えてほしいです。
+L07,french,General exploration,Pourriez-vous nous transmettre un devis et présenter vos différentes offres ?
+L08,japanese,General exploration,サービスの料金体系や利用可能なプランについて詳しく知りたいです。
+L09,french,Non-PRO inquiry,Mon compte a été suspendu et je souhaite récupérer mon accès.
+L10,japanese,Non-PRO inquiry,大学の授業でメールマーケティングについて調べています。資料をいただけますか。
+P01,paraphrase,Migration / Switching,We have outgrown the software we currently use and want to move our mailing operations elsewhere.
+P02,paraphrase,Migration / Switching,Our agreement with our existing vendor is ending and we would rather continue with a different supplier.
+P03,paraphrase,Advanced business needs,We want shoppers who leave items behind to receive personalized follow-ups without manual intervention.
+P04,paraphrase,Advanced business needs,We need a single place to manage customer records and communicate through multiple channels.
+P05,paraphrase,Early-stage adoption,Our marketing team has never communicated with subscribers by email and wants to start.
+P06,paraphrase,Early-stage adoption,We recently collected our first subscriber list and are unsure how to reach them.
+P07,paraphrase,General exploration,Could someone explain what is included in each package and what we would pay?
+P08,paraphrase,General exploration,We are gathering information to understand whether your offering could suit our business.
+P09,paraphrase,Non-PRO inquiry,We can no longer access our existing profile and need someone to restore it.
+P10,paraphrase,Non-PRO inquiry,I would like to know whether there are any vacancies in your commercial department.
+R01,novel,Migration / Switching,We are paying for three separate mailing tools and would like to move everything to one new provider.
+R02,novel,Migration / Switching,Our current vendor cannot handle our growing subscriber base so we are evaluating replacements.
+R03,novel,Advanced business needs,We need different onboarding sequences based on customer purchases and subscription status.
+R04,novel,Advanced business needs,Can your system trigger personalized messages when a customer's subscription is about to expire?
+R05,novel,Early-stage adoption,We just opened our online store and have never contacted customers through email marketing before.
+R06,novel,General exploration,Our management asked us to collect proposals from marketing software vendors.
+R07,novel,General exploration,We are curious about your product and would appreciate an introductory conversation.
+R08,novel,Non-PRO inquiry,I was charged twice for my existing subscription and would like a refund.
+R09,novel,Non-PRO inquiry,I am conducting academic research and would like to interview someone about email marketing.
+R10,novel,Unknown / Other,Hello this is just a test submission.
+C01,mixed,Migration / Switching,We already have an email platform but want to replace it with something that supports automated customer journeys.
+C02,mixed,Migration / Switching,Pricing is important because our current provider raised its fees and we are actively looking to switch.
+C03,mixed,Advanced business needs,We are not replacing our email provider but need to automate customer follow-ups through our CRM.
+C04,mixed,Advanced business needs,We would like a quote for a system that segments customers and triggers messages based on purchase history.
+C05,mixed,Early-stage adoption,We do not need complex automation yet and simply want to send our first newsletter.
+C06,mixed,Early-stage adoption,Our budget is limited but we want to start running our first marketing campaigns.
+C07,mixed,General exploration,We already have a CRM and do not need another one but would like information about your email pricing.
+C08,mixed,Non-PRO inquiry,We are not looking to migrate and only need help recovering our suspended account.
+C09,mixed,Non-PRO inquiry,I am not interested in purchasing software and only need information for my university assignment.
+C10,mixed,Unknown / Other,I am not sure why I received this form and have nothing specific to ask.
